@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/* ========== CUSTOM THEME ========== */
+@theme {
+  --color-ocean-950: #0a0e1a;
+  --color-ocean-900: #0d1321;
+  --color-ocean-800: #131b2e;
+  --color-ocean-700: #1a2540;
+  --color-ocean-600: #243356;
+  --color-ocean-500: #2d4270;
+  --color-ocean-400: #3d5a8a;
+  --color-ocean-300: #5a7db0;
+  --color-ocean-200: #8aa8d4;
+  --color-ocean-100: #c0d4ef;
+
+  --color-gold-500: #f5a623;
+  --color-gold-400: #f7b84d;
+  --color-gold-300: #fad47a;
+  --color-gold-200: #fce8b2;
+
+  --color-parchment: #f5e6c8;
+  --color-parchment-dark: #e8d4a8;
+  --color-parchment-light: #faf3e5;
+
+  --color-crimson: #dc2626;
+  --color-blood: #991b1b;
+
+  --font-pirata: 'Pirata One', cursive;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ========== BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter);
+  background: var(--color-ocean-950);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== OCEAN BACKGROUND ========== */
+.ocean-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(45, 66, 112, 0.15) 0%, transparent 50%),
+    linear-gradient(180deg, var(--color-ocean-950) 0%, #0c1526 50%, #101c33 100%);
+  min-height: 100vh;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ocean-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ocean-600);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ocean-500);
+}
+
+/* ========== GLASS CARD ========== */
+.glass-card {
+  background: linear-gradient(135deg, rgba(13, 19, 33, 0.8) 0%, rgba(19, 27, 46, 0.6) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(93, 125, 176, 0.15);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ========== MAP STYLES ========== */
+.map-container {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(45, 66, 112, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+    linear-gradient(135deg, #0d1a2d 0%, #0a1628 50%, #0e1f38 100%);
+  border: 2px solid rgba(93, 125, 176, 0.2);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(93, 125, 176, 0.06) 1px, transparent 0);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ========== WANTED POSTER ========== */
+.wanted-poster {
+  background:
+    linear-gradient(135deg, var(--color-parchment) 0%, var(--color-parchment-dark) 100%);
+  border: 3px solid #8b6914;
+  border-radius: 4px;
+  position: relative;
+  color: #1a0a00;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.4),
+    inset 0 0 30px rgba(139, 105, 20, 0.1);
+}
+
+.wanted-poster::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(139, 105, 20, 0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* ========== SHIP GLOW ========== */
+.ship-glow {
+  filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 20px currentColor);
+}
+
+/* ========== WAVE ANIMATION ========== */
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(1deg); }
+  75% { transform: translateY(3px) rotate(-1deg); }
+}
+
+.animate-wave {
+  animation: wave 3s ease-in-out infinite;
+}
+
+/* ========== SPARKLE ========== */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* ========== FLOAT ========== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ========== PULSE RING ========== */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ========== SHIP SELECT CARD ========== */
+.ship-select-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ship-select-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.ship-select-card.selected {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(245, 166, 35, 0.3);
+}
+
+/* ========== INPUT STYLES ========== */
+.pirate-input {
+  background: rgba(13, 19, 33, 0.6);
+  border: 2px solid rgba(93, 125, 176, 0.2);
+  border-radius: 12px;
+  padding: 14px 20px;
+  color: #e2e8f0;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  width: 100%;
+  outline: none;
+}
+
+.pirate-input:focus {
+  border-color: var(--color-gold-500);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15), 0 0 20px rgba(245, 166, 35, 0.1);
+}
+
+.pirate-input::placeholder {
+  color: rgba(138, 168, 212, 0.4);
+}
+
+/* ========== BUTTON ========== */
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold-500) 0%, #e8941e 100%);
+  color: #1a0a00;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(245, 166, 35, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(245, 166, 35, 0.4);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-track {
+  background: rgba(13, 19, 33, 0.8);
+  border: 1px solid rgba(93, 125, 176, 0.15);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
